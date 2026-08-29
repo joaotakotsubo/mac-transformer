@@ -53,4 +53,4 @@ Não publique arquivos `.env`, chaves, backups, registros brutos, bancos de dado
 
 ## Licença
 
-Uma licença de código aberto ainda precisa ser escolhida pelo mantenedor antes da primeira publicação. A recomendação inicial é discutir MIT versus Apache-2.0 de acordo com o modelo de contribuição desejado; este repositório não declara uma licença por suposição.
+[MIT](LICENSE).
