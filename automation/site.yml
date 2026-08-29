@@ -1,0 +1,27 @@
+---
+# Executar somente depois de Debian e SSH funcionando.
+# Não contém tarefas de disco, boot, Wi-Fi ou exposição pública.
+- name: Mac Transformer pós-SSH
+  hosts: mac_transformer
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Confirmar sistema Debian suportado
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.os_family == 'Debian'
+        fail_msg: Este playbook é destinado a hosts Debian.
+
+    - name: Criar diretório local para configuração versionável
+      ansible.builtin.file:
+        path: /srv/mac-transformer
+        state: directory
+        owner: root
+        group: root
+        mode: '0750'
+
+    - name: Exibir próximo gate sem instalar serviços
+      ansible.builtin.debug:
+        msg: >-
+          Gate base concluído. Revise capacidade, backup e política de acesso
+          antes de habilitar containers, forge ou runner.

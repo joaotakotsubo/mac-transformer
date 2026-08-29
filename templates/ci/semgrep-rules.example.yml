@@ -1,0 +1,7 @@
+rules:
+  - id: example-no-hardcoded-password
+    languages: [generic]
+    severity: ERROR
+    message: Exemplo de regra local. Substitua por regras revisadas para o projeto.
+    patterns:
+      - pattern-regex: '(?i)password[[:space:]]*='

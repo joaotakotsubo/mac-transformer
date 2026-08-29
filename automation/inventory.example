@@ -1,0 +1,3 @@
+[mac_transformer]
+# Substitua pelo endereço privado do seu host somente no inventário local não versionado.
+# transformer ansible_host=REPLACE_ME ansible_user=REPLACE_ME

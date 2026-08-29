@@ -1,0 +1,30 @@
+# Modelo conceitual para Forgejo Actions.
+# Use somente com runner próprio, isolado e dedicado a repositórios confiáveis.
+# Instale as ferramentas em uma imagem de CI versionada; não baixe binários não verificados em todo job.
+# Pré-carregue bases de vulnerabilidade e regras conforme a política de egress do seu ambiente.
+name: security-baseline
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  baseline:
+    # Substitua pelo rótulo de um runner Docker isolado do seu ambiente.
+    runs-on: trusted-security-runner
+    steps:
+      # Substitua a tag por um commit imutável revisado antes de produção.
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@v6
+      - name: Detect secrets
+        run: gitleaks detect --source . --redact
+      - name: Static rules
+        # Mantenha regras locais e versionadas no repositório analisado.
+        run: semgrep scan --config ./security/semgrep-rules.yml
+      - name: Dependency vulnerabilities
+        run: osv-scanner scan source -r .
+      - name: Filesystem, IaC and image inputs
+        run: trivy fs --scanners vuln,misconfig,secret .
+      - name: Generate SBOM
+        run: syft dir:. -o cyclonedx-json=sbom.cdx.json
